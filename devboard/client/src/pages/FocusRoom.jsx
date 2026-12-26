@@ -35,6 +35,7 @@ const FocusRoom = () => {
     isBreak: false,
   });
   const [connected, setConnected] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     document.title = `Co-Focus Room (${roomId}) — DevBoard`;
@@ -165,12 +166,18 @@ const FocusRoom = () => {
             type="button"
             onClick={async () => {
               await navigator.clipboard?.writeText(window.location.href);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1800);
               toast.success("Copied Focus Room invite link!");
             }}
             className="btn-tactile px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 text-xs font-mono-code inline-flex items-center gap-1.5"
           >
-            <CopyIcon className="w-3.5 h-3.5" />
-            <span>Copy Invite</span>
+            {copied ? (
+              <CheckIcon className="w-3.5 h-3.5 text-emerald-600" />
+            ) : (
+              <CopyIcon className="w-3.5 h-3.5" />
+            )}
+            <span>{copied ? "Copied!" : "Copy Invite"}</span>
           </button>
           <Link
             to="/"
